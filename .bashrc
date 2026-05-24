@@ -182,7 +182,7 @@ nv() {
             raise neovide
         fi
     else
-        neovide -- --listen "$sock" "$@" &
+        neovide "$@" -- --listen "$sock" &
     fi
 }
 
