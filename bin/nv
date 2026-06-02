@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+sock=/tmp/nvim-$USER
+
+if [ -S "$sock" ] && ! nvim --server "$sock" --remote-expr 1 > /dev/null 2>&1; then
+    rm -f "$sock"
+fi
+
+if [ -S "$sock" ]; then
+    if [ $# -eq 0 ]; then
+        raise neovide
+    else
+        nvim --server "$sock" --remote "$@"
+        raise neovide
+    fi
+else
+    neovide "$@" -- --listen "$sock" &
+fi
