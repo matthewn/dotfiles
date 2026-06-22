@@ -26,5 +26,5 @@ if [ "$PS1" ]; then
   alias ts='du -h --max-depth=1 | sort -h'
   alias weekly='rsync -ax --delete --xattrs /home/matthewn/working/ /media/matthewn/BKUPMN/working/'
   alias x='chmod u+x'
-  alias ytmp3='youtube-dl --extract-audio --audio-format mp3'
+  alias ytmp3='yt-dlp --js-runtimes deno:/home/matthewn/.deno/bin/deno --remote-components ejs:github --extract-audio --audio-format mp3'
 fi
