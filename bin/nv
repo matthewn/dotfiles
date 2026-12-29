@@ -10,7 +10,8 @@ if [ -S "$sock" ]; then
     if [ $# -eq 0 ]; then
         raise neovide
     else
-        nvim --server "$sock" --remote "$@"
+        readarray -t files < <(realpath -m -- "$@")
+        nvim --server "$sock" --remote "${files[@]}"
         raise neovide
     fi
 else
